@@ -26,7 +26,7 @@ class KoskuTest extends TestCase
     {
         $response = $this->get('/');
         $response->assertStatus(200);
-        $response->assertSee('KosKu');
+        $response->assertSee('Kos Griya Putri Berkat Yakin');
 
         $response = $this->get('/cek-booking');
         $response->assertStatus(200);
@@ -81,38 +81,31 @@ class KoskuTest extends TestCase
     }
 
     /**
-     * Test tenant registration, login and portal access.
+     * Test tenant registration with KTP upload, login and portal access.
      */
     public function test_tenant_can_register_and_login(): void
     {
+        \Illuminate\Support\Facades\Storage::fake('public');
+
         $response = $this->post('/penyewa/register', [
-            'nama_penyewa' => 'Budi Santoso',
-            'email' => 'budi@example.com',
+            'nama_penyewa' => 'Siti Aminah',
+            'email' => 'siti@example.com',
             'no_telepon' => '081234567899',
             'password' => 'password123',
             'password_confirmation' => 'password123',
+            'foto_ktp' => \Illuminate\Http\UploadedFile::fake()->image('ktp.jpg'),
         ]);
 
         $response->assertRedirect('/penyewa/dashboard');
         $this->assertAuthenticated('penyewa');
 
+        $penyewa = Penyewa::where('email', 'siti@example.com')->first();
+        $this->assertNotNull($penyewa->foto_ktp);
+        \Illuminate\Support\Facades\Storage::disk('public')->assertExists($penyewa->foto_ktp);
+
         $dashboardResponse = $this->get('/penyewa/dashboard');
         $dashboardResponse->assertStatus(200);
-        $dashboardResponse->assertSee('Budi Santoso');
-    }
-
-    /**
-     * Test OAuth redirect routes return redirect (302).
-     */
-    public function test_oauth_routes_exist_and_redirect(): void
-    {
-        // Google redirect
-        $googleResponse = $this->get('/penyewa/auth/google');
-        $googleResponse->assertStatus(302);
-
-        // Apple redirect
-        $appleResponse = $this->get('/penyewa/auth/apple');
-        $appleResponse->assertStatus(302);
+        $dashboardResponse->assertSee('Siti Aminah');
     }
 
     /**

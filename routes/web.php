@@ -11,7 +11,6 @@ use App\Http\Controllers\PenyewaController;
 use App\Http\Controllers\Penyewa\AuthPenyewaController;
 use App\Http\Controllers\Penyewa\DashboardPenyewaController;
 use App\Http\Controllers\Penyewa\ForgotPasswordPenyewaController;
-use App\Http\Controllers\Penyewa\SocialiteController;
 use App\Http\Controllers\PublicController;
 use App\Http\Controllers\TransaksiController;
 use Illuminate\Support\Facades\Route;
@@ -89,15 +88,6 @@ Route::prefix('penyewa')->name('penyewa.')->group(function () {
     Route::post('/forgot-password', [ForgotPasswordPenyewaController::class, 'sendResetLinkEmail'])->name('password.email')->middleware('throttle:5,1');
     Route::get('/reset-password/{token}', [ForgotPasswordPenyewaController::class, 'showResetForm'])->name('password.reset');
     Route::post('/reset-password', [ForgotPasswordPenyewaController::class, 'reset'])->name('password.reset.post')->middleware('throttle:5,1');
-
-    // Google OAuth
-    Route::get('/auth/google', [SocialiteController::class, 'redirectToGoogle'])->name('auth.google');
-    Route::get('/auth/google/callback', [SocialiteController::class, 'handleGoogleCallback'])->name('auth.google.callback');
-
-    // Apple Sign-In
-    Route::get('/auth/apple', [SocialiteController::class, 'redirectToApple'])->name('auth.apple');
-    Route::post('/auth/apple/callback', [SocialiteController::class, 'handleAppleCallback'])->name('auth.apple.callback');
-    Route::get('/auth/apple/callback', [SocialiteController::class, 'handleAppleCallback'])->name('auth.apple.callback.get');
 
     // Protected — hanya untuk penyewa yang sudah login
     Route::middleware('auth.penyewa')->group(function () {

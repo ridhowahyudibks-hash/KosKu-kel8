@@ -159,9 +159,9 @@ function terbilang($nilai) {
             <div class="text-center w-full sm:w-56">
                 <p class="text-[11px] text-textmuted mb-14">
                     Bengkalis, {{ tanggalIndo($pembayaran->tanggal_bayar) }}<br>
-                    <span class="font-bold text-textmain">Pengelola KosKu</span>
+                    <span class="font-bold text-textmain">Pengelola Kos Griya Putri Berkat Yakin</span>
                 </p>
-                <p class="text-xs font-black text-primary border-b border-slate-300 pb-1">Pengelola / Kasir KosKu</p>
+                <p class="text-xs font-black text-primary border-b border-slate-300 pb-1">Pengelola / Kasir Kos Griya Putri Berkat Yakin</p>
                 <p class="text-[10px] text-textmuted mt-0.5">Tercatat Sah di Sistem Informasi</p>
             </div>
         </div>

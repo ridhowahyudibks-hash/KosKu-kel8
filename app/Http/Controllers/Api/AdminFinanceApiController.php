@@ -104,9 +104,9 @@ class AdminFinanceApiController extends Controller
         $pembayaran->load(['penyewa', 'kamar']);
         return response()->json([
             'pembayaran' => $pembayaran,
-            'kos_name' => Pengaturan::getVal('nama_kos', 'KosKu Residence'),
+            'kos_name' => Pengaturan::getVal('nama_kos', 'Kos Griya Putri Berkat Yakin'),
             'kos_alamat' => Pengaturan::getVal('alamat_kos', 'Bengkalis, Riau'),
-            'nama_pemilik' => Pengaturan::getVal('nama_pemilik', 'Pengelola KosKu'),
+            'nama_pemilik' => Pengaturan::getVal('nama_pemilik', 'Pengelola Kos Griya Putri Berkat Yakin'),
         ]);
     }
 
@@ -184,7 +184,7 @@ class AdminFinanceApiController extends Controller
 
         return response()->json([
             'data' => $logs,
-            'kos_name' => Pengaturan::getVal('nama_kos', 'KosKu Residence'),
+            'kos_name' => Pengaturan::getVal('nama_kos', 'Kos Griya Putri Berkat Yakin'),
             'gateway_mode' => !empty($token) ? 'fonnte' : 'direct_wa',
             'has_token' => !empty($token),
         ]);

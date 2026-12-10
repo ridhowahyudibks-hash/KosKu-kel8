@@ -21,6 +21,7 @@ class Penyewa extends Authenticatable
         'email',
         'password',
         'alamat',
+        'foto_ktp',
         'kamar_id',
         'tanggal_masuk',
         'status_sewa',
@@ -91,7 +92,7 @@ class Penyewa extends Authenticatable
         // Jika WhatsApp Gateway (Fonnte) terkonfigurasi dan penyewa punya no_telepon, kirim juga via WA
         $waToken = Pengaturan::getVal('wa_token', '');
         if (!empty($waToken) && !empty($this->no_telepon)) {
-            $kosName = Pengaturan::getVal('nama_kos', 'KosKu Residence');
+            $kosName = Pengaturan::getVal('nama_kos', 'Kos Griya Putri Berkat Yakin');
             $pesan = "Halo *{$this->nama_penyewa}*,\n\nKami menerima permintaan reset kata sandi akun *{$kosName}* Anda.\nSilakan klik tautan berikut (berlaku 60 menit):\n{$resetUrl}\n\nAbaikan pesan ini jika Anda tidak memintanya.";
             Notifikasi::kirimPesan($this->no_telepon, $pesan, $this->id, 'Informasi');
         }

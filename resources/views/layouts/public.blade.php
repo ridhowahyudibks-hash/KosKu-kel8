@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ $title ?? 'Hunian Modern' }} - {{ config('app.name', 'KosKu') }}</title>
-    <meta name="description" content="KosKu - Solusi manajemen dan pemesanan rumah kos modern, terverifikasi, aman, dan nyaman.">
+    <title>{{ $title ?? 'Hunian Modern' }} - {{ config('app.name', 'Kos Griya Putri Berkat Yakin') }}</title>
+    <meta name="description" content="Kos Griya Putri Berkat Yakin - Solusi manajemen dan pemesanan rumah kos modern, terverifikasi, aman, dan nyaman.">
     
     <!-- Google Fonts: Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -16,6 +16,9 @@
     
     <!-- SweetAlert2 -->
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <!-- AOS (Animate On Scroll) -->
+    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css" />
 
     <!-- Tailwind CSS with Custom Brand Theme -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -48,12 +51,49 @@
                 }
             }
         }
+        // Navbar scroll shadow & Scroll-to-Top visibility
+        const mainNavbar = document.getElementById('mainNavbar');
+        const scrollTopBtn = document.getElementById('scrollTopBtn');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 30) {
+                mainNavbar?.classList.add('shadow-lg');
+                scrollTopBtn?.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-3');
+            } else {
+                mainNavbar?.classList.remove('shadow-lg');
+                scrollTopBtn?.classList.add('opacity-0', 'pointer-events-none', 'translate-y-3');
+            }
+        }, { passive: true });
     </script>
     <style>
         body {
             font-family: 'Inter', sans-serif;
             background-color: #F5F8FC;
             color: #172B4D;
+            overflow-x: clip;
+        }
+        html:not(.aos-ready) [data-aos] {
+            opacity: 1 !important;
+            transform: none !important;
+        }
+        @keyframes pageEnter {
+            from {
+                opacity: 0.85;
+                transform: translateY(6px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        main {
+            animation: pageEnter 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+        @keyframes slowKenBurns {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.08); }
+        }
+        .animate-ken-burns {
+            animation: slowKenBurns 22s ease-in-out infinite alternate;
         }
         .hero-pattern {
             background-color: #142B4A;
@@ -76,8 +116,8 @@
                 <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-accent/20 text-accent border border-accent/30">
                     <span class="w-1.5 h-1.5 rounded-full bg-accent animate-pulse mr-1"></span> Resmi
                 </span>
-                <span class="hidden sm:inline">Hunian Kost Eksklusif, Bersih & Strategis dengan Sistem Terpadu</span>
-                <span class="sm:hidden">Hunian Kost Terpadu & Terpercaya</span>
+                <span class="hidden sm:inline">Kos Griya Putri Berkat Yakin — Hunian Nyaman, Aman & Strategis Khusus Putri</span>
+                <span class="sm:hidden">Kos Griya Putri Berkat Yakin</span>
             </div>
             <div class="flex items-center gap-4 text-[11px]">
                 <a href="{{ route('public.cek_booking') }}" class="hover:text-accent font-medium transition-colors flex items-center gap-1.5">
@@ -101,17 +141,16 @@
                 </div>
                 <div>
                     <div class="flex items-center">
-                        <span class="text-2xl font-black tracking-tight text-primary">
-                            Kos<span class="text-secondary">Ku</span>
+                        <span class="text-xl sm:text-2xl font-black tracking-tight text-primary whitespace-nowrap">
+                            Griya<span class="text-secondary">Putri</span>
                         </span>
-                        <span class="ml-1.5 px-1.5 py-0.5 rounded text-[10px] font-bold bg-accent/15 text-secondary border border-accent/30">SaaS</span>
                     </div>
-                    <span class="text-[10px] font-bold text-textmuted block -mt-1 tracking-wider uppercase">Sistem Manajemen Kos</span>
+                    <span class="text-[10px] font-bold text-textmuted block -mt-1 tracking-wider uppercase whitespace-nowrap">Berkat Yakin</span>
                 </div>
             </a>
 
             <!-- Desktop Navigation Menu -->
-            <nav class="hidden lg:flex items-center gap-7 text-sm font-semibold text-textmuted">
+            <nav class="hidden lg:flex items-center gap-5 xl:gap-7 text-sm font-semibold text-textmuted whitespace-nowrap">
                 <a href="{{ route('public.home') }}#beranda" class="hover:text-secondary transition-colors py-1">Beranda</a>
                 <a href="{{ route('public.home') }}#kamar" class="hover:text-secondary transition-colors py-1">Katalog Kamar</a>
                 <a href="{{ route('public.home') }}#fasilitas" class="hover:text-secondary transition-colors py-1">Fasilitas</a>
@@ -121,12 +160,7 @@
             </nav>
 
             <!-- Actions Buttons -->
-            <div class="hidden sm:flex items-center gap-3">
-                <a href="{{ route('public.cek_booking') }}" class="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold text-textmain bg-bglight hover:bg-slate-200/70 border border-lineborder rounded-xl transition-all">
-                    <i class="fa-solid fa-clock-rotate-left text-secondary"></i>
-                    <span>Status Booking</span>
-                </a>
-
+            <div class="hidden sm:flex items-center gap-2.5 whitespace-nowrap">
                 @if (Auth::guard('web')->check())
                     <a href="{{ route('admin.dashboard') }}" class="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-bold text-white bg-primary hover:bg-primary-light rounded-xl shadow-md transition-all">
                         <i class="fa-solid fa-gauge-high text-accent"></i>
@@ -139,11 +173,11 @@
                         <span>Portal Penyewa ({{ \Illuminate\Support\Str::limit($pUser->nama_penyewa, 12) }})</span>
                     </a>
                 @else
-                    <a href="{{ route('penyewa.login') }}" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 text-xs font-bold text-secondary bg-blue-50 hover:bg-blue-100 border border-blue-200 rounded-xl transition-all">
-                        <i class="fa-solid fa-user-tie"></i>
+                    <a href="{{ route('penyewa.login') }}" class="inline-flex items-center gap-1.5 px-4 py-2.5 text-xs font-bold text-secondary bg-blue-50 hover:bg-blue-100 border border-blue-200 rounded-xl transition-all">
+                        <i class="fa-solid fa-user"></i>
                         <span>Login Penyewa</span>
                     </a>
-                    <a href="{{ route('login') }}" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 text-xs font-bold text-white bg-primary hover:bg-primary-light rounded-xl shadow-sm transition-all">
+                    <a href="{{ route('login') }}" class="inline-flex items-center gap-1.5 px-4 py-2.5 text-xs font-bold text-white bg-primary hover:bg-primary-light rounded-xl shadow-sm transition-all">
                         <i class="fa-solid fa-lock"></i>
                         <span>Login Pengelola</span>
                     </a>
@@ -217,10 +251,10 @@
                         <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-secondary to-accent flex items-center justify-center text-primary font-bold shadow-lg shadow-secondary/30">
                             <i class="fa-solid fa-house-chimney-user text-lg text-white"></i>
                         </div>
-                        <span class="text-2xl font-black text-white tracking-tight">Kos<span class="text-accent">Ku</span></span>
+                        <span class="text-2xl font-black text-white tracking-tight">Griya<span class="text-accent">Putri</span> <span class="text-base font-bold text-slate-300">Berkat Yakin</span></span>
                     </div>
                     <p class="text-xs text-slate-300 leading-relaxed max-w-sm">
-                        Platform manajemen rumah kos modern terintegrasi. Menghadirkan kemudahan reservasi kamar, pencatatan otomatis transaksi keuangan sewa, kwitansi digital sah, serta notifikasi resmi via WhatsApp Gateway.
+                        Kos Griya Putri Berkat Yakin — Hunian eksklusif khusus putri dengan kamar bersih, fasilitas lengkap, pemesanan online cepat, kwitansi digital resmi, dan notifikasi WhatsApp otomatis.
                     </p>
                     <div class="flex items-center gap-3 pt-2">
                         <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-white/10 text-slate-200 border border-white/10">
@@ -254,9 +288,8 @@
                     <ul class="text-xs space-y-2.5 text-slate-300">
                         <li><a href="{{ route('penyewa.login') }}" class="hover:text-accent transition-colors flex items-center gap-1.5"><i class="fa-solid fa-user text-secondary"></i> Login Penghuni</a></li>
                         <li><a href="{{ route('penyewa.register') }}" class="hover:text-accent transition-colors flex items-center gap-1.5"><i class="fa-solid fa-user-plus text-secondary"></i> Daftar Akun Baru</a></li>
+                        <li><a href="{{ route('penyewa.password.request') }}" class="hover:text-accent transition-colors flex items-center gap-1.5"><i class="fa-solid fa-key text-sky-400"></i> Lupa Kata Sandi</a></li>
                         <li><a href="{{ route('login') }}" class="hover:text-accent transition-colors flex items-center gap-1.5"><i class="fa-solid fa-user-shield text-accent"></i> Login Pengelola Kos</a></li>
-                        <li><a href="{{ route('penyewa.auth.google') }}" class="hover:text-accent transition-colors flex items-center gap-1.5"><i class="fa-brands fa-google text-rose-400"></i> Sign in with Google</a></li>
-                        <li><a href="{{ route('penyewa.auth.apple') }}" class="hover:text-accent transition-colors flex items-center gap-1.5"><i class="fa-brands fa-apple text-white"></i> Sign in with Apple</a></li>
                     </ul>
                 </div>
 
@@ -285,10 +318,10 @@
 
             <!-- Bottom Copyright & Badges -->
             <div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-400 gap-4">
-                <p>&copy; {{ date('Y') }} {{ \App\Models\Pengaturan::getVal('nama_kos', 'KosKu Residence') }}. Seluruh hak cipta dilindungi.</p>
+                <p>&copy; {{ date('Y') }} {{ \App\Models\Pengaturan::getVal('nama_kos', 'Kos Griya Putri Berkat Yakin') }}. Seluruh hak cipta dilindungi.</p>
                 <div class="flex items-center gap-4 text-xs">
-                    <span class="text-slate-400 flex items-center gap-1">
-                        <i class="fa-solid fa-bolt text-amber-400"></i> Powered by Laravel 13 & Tailwind
+                    <span class="text-slate-400 flex items-center gap-1.5">
+                        <i class="fa-solid fa-house-circle-check text-accent"></i> Hunian Eksklusif Khusus Putri
                     </span>
                     <span class="text-slate-600">•</span>
                     <a href="{{ route('public.home') }}" class="hover:text-white transition-colors">Privasi</a>
@@ -299,7 +332,48 @@
         </div>
     </footer>
 
+    <!-- Scroll to Top Button -->
+    <button type="button" id="scrollTopBtn" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })" class="fixed bottom-6 left-6 z-40 w-11 h-11 rounded-full bg-primary/90 hover:bg-secondary text-white shadow-xl border border-white/20 backdrop-blur-md flex items-center justify-center opacity-0 pointer-events-none translate-y-3 transition-all duration-300" title="Kembali ke Atas">
+        <i class="fa-solid fa-arrow-up text-sm"></i>
+    </button>
+
+    <!-- AOS JS -->
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+
     <script>
+        // Initialize AOS (Animate On Scroll) safely with IntersectionObserver fallback
+        function initKosAOS() {
+            if (typeof AOS !== 'undefined') {
+                document.documentElement.classList.add('aos-ready');
+                AOS.init({
+                    duration: 600,
+                    easing: 'ease-out-cubic',
+                    once: true,
+                    offset: 10,
+                });
+                AOS.refresh();
+            }
+            // Pastikan elemen di viewport selalu muncul (anti blank-white)
+            if ('IntersectionObserver' in window) {
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach((entry) => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('aos-animate');
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.05 });
+                document.querySelectorAll('[data-aos]').forEach((el) => observer.observe(el));
+            } else {
+                document.querySelectorAll('[data-aos]').forEach((el) => el.classList.add('aos-animate'));
+            }
+        }
+        document.addEventListener('DOMContentLoaded', initKosAOS);
+        window.addEventListener('load', initKosAOS);
+        window.addEventListener('hashchange', () => {
+            if (typeof AOS !== 'undefined') setTimeout(() => AOS.refresh(), 150);
+        });
+
         // Toggle mobile drawer menu
         const menuBtn = document.getElementById('mobileMenuBtn');
         const drawer = document.getElementById('mobileDrawer');
@@ -315,6 +389,45 @@
                 }
             });
         }
+
+        // Smooth scroll untuk link anchor & tutup mobile drawer otomatis
+        document.querySelectorAll('a[href*="#"]').forEach((anchor) => {
+            anchor.addEventListener('click', function (e) {
+                const href = this.getAttribute('href');
+                if (!href) return;
+                const hashIndex = href.indexOf('#');
+                if (hashIndex === -1) return;
+
+                const targetPath = href.substring(0, hashIndex);
+                const currentFull = window.location.origin + window.location.pathname;
+                if (targetPath === '' || targetPath === window.location.pathname || targetPath === currentFull || targetPath === currentFull.replace(/\/$/, '')) {
+                    const targetId = href.substring(hashIndex + 1);
+                    const targetEl = document.getElementById(targetId);
+                    if (targetEl) {
+                        e.preventDefault();
+                        if (drawer && !drawer.classList.contains('hidden')) {
+                            drawer.classList.add('hidden');
+                            menuIcon?.classList.replace('fa-xmark', 'fa-bars');
+                        }
+                        targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                        history.replaceState(null, '', '#' + targetId);
+                        if (typeof AOS !== 'undefined') setTimeout(() => AOS.refresh(), 300);
+                    }
+                }
+            });
+        });
+        // Navbar scroll shadow & Scroll-to-Top visibility
+        const mainNavbar = document.getElementById('mainNavbar');
+        const scrollTopBtn = document.getElementById('scrollTopBtn');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 30) {
+                mainNavbar?.classList.add('shadow-lg');
+                scrollTopBtn?.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-3');
+            } else {
+                mainNavbar?.classList.remove('shadow-lg');
+                scrollTopBtn?.classList.add('opacity-0', 'pointer-events-none', 'translate-y-3');
+            }
+        }, { passive: true });
     </script>
 
     @stack('scripts')

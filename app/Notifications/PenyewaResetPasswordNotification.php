@@ -30,7 +30,7 @@ class PenyewaResetPasswordNotification extends Notification
             'email' => $notifiable->getEmailForPasswordReset(),
         ]);
 
-        $kosName = Pengaturan::getVal('nama_kos', 'KosKu Residence');
+        $kosName = Pengaturan::getVal('nama_kos', 'Kos Griya Putri Berkat Yakin');
 
         return (new MailMessage)
             ->subject('Reset Kata Sandi Akun Penyewa - ' . $kosName)

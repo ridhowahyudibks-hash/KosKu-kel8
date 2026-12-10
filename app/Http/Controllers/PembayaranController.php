@@ -108,7 +108,7 @@ class PembayaranController extends Controller
     public function kwitansi(Pembayaran $pembayaran)
     {
         $pembayaran->load(['penyewa', 'kamar']);
-        $kosName = Pengaturan::getVal('nama_kos', 'KosKu Residence');
+        $kosName = Pengaturan::getVal('nama_kos', 'Kos Griya Putri Berkat Yakin');
         $kosAlamat = Pengaturan::getVal('alamat_kos', 'Bengkalis, Riau');
 
         return view('admin.pembayaran.kwitansi', compact('pembayaran', 'kosName', 'kosAlamat'));

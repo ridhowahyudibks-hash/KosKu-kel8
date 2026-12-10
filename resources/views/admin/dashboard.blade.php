@@ -3,14 +3,14 @@
 @section('content')
 <div class="space-y-7">
     <!-- Welcome SaaS Banner -->
-    <div class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-primary via-primary-light to-secondary p-7 sm:p-9 text-white shadow-card border border-primary-light/50">
+    <div data-aos="fade-up" class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-primary via-primary-light to-secondary p-7 sm:p-9 text-white shadow-card border border-primary-light/50">
         <!-- Background Ambient Glow -->
         <div class="absolute -top-20 -right-20 w-80 h-80 bg-accent/20 rounded-full blur-3xl pointer-events-none"></div>
 
         <div class="relative z-10 max-w-3xl">
             <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-bold bg-white/10 text-accent border border-white/20 mb-3.5 backdrop-blur-md">
                 <i class="fa-solid fa-sparkles text-accent"></i>
-                <span>Panel Manajemen KosKu Pro</span>
+                <span>Panel Manajemen Kos Griya Putri Berkat Yakin</span>
             </div>
             
             <h2 class="text-2xl sm:text-3xl font-black tracking-tight text-white">
@@ -48,7 +48,7 @@
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
         
         <!-- Metric 1: Total Kamar -->
-        <div class="bg-surface p-5 sm:p-6 rounded-2xl border border-lineborder shadow-soft hover:shadow-card hover:border-secondary/30 transition-all">
+        <div data-aos="fade-up" data-aos-delay="50" class="bg-surface p-5 sm:p-6 rounded-2xl border border-lineborder shadow-soft hover:shadow-card hover:border-secondary/30 transition-all">
             <div class="flex items-center justify-between">
                 <span class="text-xs font-bold text-textmuted uppercase tracking-wider">Total Kapasitas</span>
                 <div class="w-10 h-10 rounded-xl bg-blue-50 text-secondary flex items-center justify-center text-lg">
@@ -73,7 +73,7 @@
         </div>
 
         <!-- Metric 2: Penyewa Aktif & Okupansi -->
-        <div class="bg-surface p-5 sm:p-6 rounded-2xl border border-lineborder shadow-soft hover:shadow-card hover:border-secondary/30 transition-all">
+        <div data-aos="fade-up" data-aos-delay="120" class="bg-surface p-5 sm:p-6 rounded-2xl border border-lineborder shadow-soft hover:shadow-card hover:border-secondary/30 transition-all">
             <div class="flex items-center justify-between">
                 <span class="text-xs font-bold text-textmuted uppercase tracking-wider">Penghuni Aktif</span>
                 <div class="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-lg">
@@ -97,7 +97,7 @@
         </div>
 
         <!-- Metric 3: Saldo Kas Bersih -->
-        <div class="bg-surface p-5 sm:p-6 rounded-2xl border border-lineborder shadow-soft hover:shadow-card hover:border-secondary/30 transition-all">
+        <div data-aos="fade-up" data-aos-delay="190" class="bg-surface p-5 sm:p-6 rounded-2xl border border-lineborder shadow-soft hover:shadow-card hover:border-secondary/30 transition-all">
             <div class="flex items-center justify-between">
                 <span class="text-xs font-bold text-textmuted uppercase tracking-wider">Saldo Kas Operasional</span>
                 <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-lg">
@@ -114,7 +114,7 @@
         </div>
 
         <!-- Metric 4: Booking Masuk Menunggu DP -->
-        <div class="bg-surface p-5 sm:p-6 rounded-2xl border border-lineborder shadow-soft hover:shadow-card hover:border-amber-300 transition-all">
+        <div data-aos="fade-up" data-aos-delay="260" class="bg-surface p-5 sm:p-6 rounded-2xl border border-lineborder shadow-soft hover:shadow-card hover:border-amber-300 transition-all">
             <div class="flex items-center justify-between">
                 <span class="text-xs font-bold text-textmuted uppercase tracking-wider">Booking Perlu Verifikasi</span>
                 <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-lg">
@@ -139,7 +139,7 @@
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
         
         <!-- Live Room Status Visual Matrix (8 Cols) -->
-        <div class="lg:col-span-8 bg-surface p-6 rounded-3xl border border-lineborder shadow-soft">
+        <div data-aos="fade-up" data-aos-delay="100" class="lg:col-span-8 bg-surface p-6 rounded-3xl border border-lineborder shadow-soft">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-lineborder mb-5 gap-2">
                 <div>
                     <h3 class="text-base font-black text-textmain">Status Ketersediaan Kamar</h3>

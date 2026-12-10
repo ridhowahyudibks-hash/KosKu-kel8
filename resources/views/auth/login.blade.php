@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login Pengelola - {{ config('app.name', 'KosKu') }}</title>
+    <title>Login Pengelola - {{ config('app.name', 'Kos Griya Putri Berkat Yakin') }}</title>
     
     <!-- Google Fonts: Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -58,7 +58,7 @@
                         <i class="fa-solid fa-house-chimney-user text-lg"></i>
                     </div>
                     <div>
-                        <span class="text-2xl font-black tracking-tight text-white">Kos<span class="text-accent">Ku</span></span>
+                        <span class="text-2xl font-black tracking-tight text-white">Griya<span class="text-accent">Putri</span></span>
                         <span class="text-[10px] font-bold text-slate-400 block -mt-1 tracking-wider uppercase">Portal Manajemen</span>
                     </div>
                 </a>
@@ -97,7 +97,7 @@
             </div>
 
             <div class="relative z-10 pt-4 border-t border-slate-800 text-[11px] text-slate-400 flex items-center justify-between">
-                <span>&copy; {{ date('Y') }} KosKu SaaS</span>
+                <span>&copy; {{ date('Y') }} Kos Griya Putri Berkat Yakin</span>
                 <span class="flex items-center gap-1.5"><i class="fa-solid fa-shield-halved text-accent"></i> 256-bit SSL</span>
             </div>
         </div>
@@ -111,7 +111,7 @@
                         <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-primary to-secondary flex items-center justify-center text-white">
                             <i class="fa-solid fa-house-chimney-user text-base"></i>
                         </div>
-                        <span class="text-xl font-black text-primary">Kos<span class="text-secondary">Ku</span></span>
+                        <span class="text-xl font-black text-primary">Griya<span class="text-secondary">Putri</span></span>
                     </a>
                     <a href="{{ route('public.home') }}" class="text-xs text-textmuted hover:text-textmain font-semibold">
                         <i class="fa-solid fa-arrow-left mr-1"></i> Beranda
@@ -123,7 +123,7 @@
                         Admin Authentication
                     </span>
                     <h1 class="text-2xl sm:text-3xl font-black text-textmain mt-3">Masuk ke Panel Pengelola</h1>
-                    <p class="text-xs sm:text-sm text-textmuted mt-1.5">Masukkan username atau alamat email terdaftar untuk mengelola sistem KosKu.</p>
+                    <p class="text-xs sm:text-sm text-textmuted mt-1.5">Masukkan username atau alamat email terdaftar untuk mengelola sistem Kos Griya Putri Berkat Yakin.</p>
                 </div>
 
                 <!-- Alert Messages -->
@@ -154,7 +154,7 @@
                             <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-400">
                                 <i class="fa-solid fa-user-shield text-xs"></i>
                             </span>
-                            <input type="text" name="username" required value="{{ old('username') }}" placeholder="admin atau admin@kosku.com" class="w-full pl-10 pr-4 py-3 text-xs rounded-xl border border-lineborder bg-surface text-textmain focus:outline-none focus:ring-2 focus:ring-secondary focus:border-secondary transition-all">
+                            <input type="text" name="username" required value="{{ old('username') }}" placeholder="admin atau admin@griyaputri.com" class="w-full pl-10 pr-4 py-3 text-xs rounded-xl border border-lineborder bg-surface text-textmain focus:outline-none focus:ring-2 focus:ring-secondary focus:border-secondary transition-all">
                         </div>
                     </div>
 
@@ -203,7 +203,7 @@
             <div class="pt-6 text-center text-xs text-textmuted">
                 <a href="{{ route('public.home') }}" class="hover:text-textmain transition-colors inline-flex items-center gap-1.5">
                     <i class="fa-solid fa-arrow-left text-[10px]"></i>
-                    Kembali ke Halaman Depan KosKu
+                    Kembali ke Halaman Depan Kos Griya Putri Berkat Yakin
                 </a>
             </div>
         </div>

@@ -9,7 +9,7 @@
                 <i class="fa-solid fa-bed text-secondary"></i>
                 <span>Manajemen Aset Kamar</span>
             </div>
-            <h2 class="text-xl sm:text-2xl font-black text-textmain">Katalog & Unit Kamar KosKu</h2>
+            <h2 class="text-xl sm:text-2xl font-black text-textmain">Katalog & Unit Kamar Kos Griya Putri Berkat Yakin</h2>
             <p class="text-xs text-textmuted mt-0.5">Kelola nomor unit, tarif sewa bulanan, fasilitas ruangan, dan status ketersediaan.</p>
         </div>
         <button onclick="openModalTambah()" class="inline-flex items-center gap-2 px-5 py-3 bg-secondary hover:bg-secondary-dark active:scale-95 text-white rounded-2xl text-xs font-bold shadow-md shadow-secondary/30 transition-all self-start sm:self-auto">

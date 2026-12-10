@@ -16,7 +16,7 @@ class AuthApiController extends Controller
     {
         return response()->json([
             'status' => 'ok',
-            'app' => Pengaturan::getVal('nama_kos', 'KosKu Residence'),
+            'app' => Pengaturan::getVal('nama_kos', 'Kos Griya Putri Berkat Yakin'),
             'server_time' => now()->toIso8601String(),
         ]);
     }
@@ -41,7 +41,7 @@ class AuthApiController extends Controller
         $plainToken = Str::random(60);
         ApiToken::create([
             'user_id' => $user->id,
-            'name' => $credentials['device_name'] ?? 'KosKu Desktop',
+            'name' => $credentials['device_name'] ?? 'Kos Griya Putri Desktop',
             'token' => hash('sha256', $plainToken),
             'last_used_at' => now(),
         ]);
@@ -55,7 +55,7 @@ class AuthApiController extends Controller
                 'email' => $user->email,
                 'role' => $user->role,
             ],
-            'kos_name' => Pengaturan::getVal('nama_kos', 'KosKu Residence'),
+            'kos_name' => Pengaturan::getVal('nama_kos', 'Kos Griya Putri Berkat Yakin'),
         ]);
     }
 
@@ -70,7 +70,7 @@ class AuthApiController extends Controller
                 'email' => $user->email,
                 'role' => $user->role,
             ],
-            'kos_name' => Pengaturan::getVal('nama_kos', 'KosKu Residence'),
+            'kos_name' => Pengaturan::getVal('nama_kos', 'Kos Griya Putri Berkat Yakin'),
         ]);
     }
 

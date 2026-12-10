@@ -107,7 +107,7 @@ class Booking extends Model
             ]);
 
             // 4. Kirim Notifikasi WhatsApp (Transaksi memicu Notifikasi)
-            $pesan = "Halo {$this->nama_pemesan}, pembayaran Uang Muka (DP) sebesar Rp " . number_format($this->jumlah_dp, 0, ',', '.') . " untuk pemesanan Kamar " . ($this->kamar->nomor_kamar ?? '-') . " telah DISETUJUI dan terverifikasi. Selamat bergabung di KosKu!";
+            $pesan = "Halo {$this->nama_pemesan}, pembayaran Uang Muka (DP) sebesar Rp " . number_format($this->jumlah_dp, 0, ',', '.') . " untuk pemesanan Kamar " . ($this->kamar->nomor_kamar ?? '-') . " telah DISETUJUI dan terverifikasi. Selamat bergabung di Kos Griya Putri Berkat Yakin!";
             if ($catatanAdmin) {
                 $pesan .= " Catatan admin: $catatanAdmin.";
             }

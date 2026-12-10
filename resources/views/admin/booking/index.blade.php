@@ -121,7 +121,7 @@
                                         </button>
                                     @else
                                         @php 
-                                            $waText = "Halo {$b->nama_pemesan}, terkait status permohonan booking Kamar " . ($b->kamar->nomor_kamar ?? '') . " di " . config('app.name', 'KosKu') . "...";
+                                            $waText = "Halo {$b->nama_pemesan}, terkait status permohonan booking Kamar " . ($b->kamar->nomor_kamar ?? '') . " di " . config('app.name', 'Kos Griya Putri Berkat Yakin') . "...";
                                             $waLink = \App\Models\Notifikasi::createWhatsAppLink($b->no_telepon, $waText);
                                         @endphp
                                         <a href="{{ $waLink }}" target="_blank" class="px-3 py-1.5 bg-emerald-50 text-emerald-600 hover:bg-emerald-600 hover:text-white rounded-xl text-xs font-bold border border-emerald-200 transition-all flex items-center gap-1.5">

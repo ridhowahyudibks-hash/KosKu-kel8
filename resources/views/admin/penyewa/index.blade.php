@@ -52,7 +52,7 @@
                 <tbody class="divide-y divide-lineborder">
                     @forelse ($listPenyewa as $p)
                         @php 
-                            $waUrl = \App\Models\Notifikasi::createWhatsAppLink($p->no_telepon, "Halo {$p->nama_penyewa}, ini dari pengelola " . config('app.name', 'KosKu') . ".");
+                            $waUrl = \App\Models\Notifikasi::createWhatsAppLink($p->no_telepon, "Halo {$p->nama_penyewa}, ini dari pengelola " . config('app.name', 'Kos Griya Putri Berkat Yakin') . ".");
                         @endphp
                         <tr class="hover:bg-bglight/60 transition-colors">
                             <td class="py-4 px-6">
@@ -118,6 +118,12 @@
                                     <a href="{{ $waUrl }}" target="_blank" class="p-2 bg-emerald-50 text-emerald-600 hover:bg-emerald-600 hover:text-white rounded-xl transition-all border border-emerald-200" title="Kirim Pesan WhatsApp">
                                         <i class="fa-brands fa-whatsapp text-sm"></i>
                                     </a>
+                                    <!-- Lihat KTP -->
+                                    @if ($p->foto_ktp)
+                                        <button type="button" onclick="openModalKtp('{{ asset('storage/' . $p->foto_ktp) }}', '{{ addslashes($p->nama_penyewa) }}')" class="p-2 bg-sky-50 text-sky-600 hover:bg-sky-600 hover:text-white rounded-xl transition-all border border-sky-200" title="Lihat Foto KTP">
+                                            <i class="fa-solid fa-id-card text-xs"></i>
+                                        </button>
+                                    @endif
                                     <!-- Edit -->
                                     <button onclick='openModalEdit(@json($p))' class="p-2 bg-blue-50 text-secondary hover:bg-secondary hover:text-white rounded-xl transition-all border border-blue-200" title="Edit Data Penghuni">
                                         <i class="fa-solid fa-pen-to-square text-xs"></i>
@@ -365,6 +371,17 @@
     }
     function closeModalAkun() {
         document.getElementById('modalAkun').classList.add('hidden');
+    }
+
+    function openModalKtp(url, nama) {
+        Swal.fire({
+            title: `Foto KTP — ${nama}`,
+            imageUrl: url,
+            imageAlt: `KTP ${nama}`,
+            confirmButtonText: 'Tutup',
+            confirmButtonColor: '#2563EB',
+            width: 520,
+        });
     }
 
     function confirmDeletePenyewa(e, nama, form) {

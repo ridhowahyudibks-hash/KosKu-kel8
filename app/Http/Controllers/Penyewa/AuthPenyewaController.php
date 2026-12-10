@@ -71,11 +71,18 @@ class AuthPenyewaController extends Controller
             'email'        => 'required|email|unique:penyewa,email',
             'password'     => ['required', 'confirmed', Password::min(8)],
             'alamat'       => 'nullable|string|max:500',
+            'foto_ktp'     => 'required|image|mimes:jpg,jpeg,png,webp|max:3072',
         ], [
             'email.unique'             => 'Email ini sudah terdaftar. Silakan login atau gunakan email lain.',
             'password.confirmed'       => 'Konfirmasi password tidak cocok.',
             'password.min'             => 'Password minimal 8 karakter.',
+            'foto_ktp.required'        => 'Foto KTP wajib diunggah untuk verifikasi identitas.',
+            'foto_ktp.image'           => 'File KTP harus berupa gambar (JPG, PNG, atau WEBP).',
+            'foto_ktp.mimes'           => 'Format foto KTP harus JPG, JPEG, PNG, atau WEBP.',
+            'foto_ktp.max'             => 'Ukuran foto KTP maksimal 3 MB.',
         ]);
+
+        $ktpPath = $request->file('foto_ktp')->store('ktp_penyewa', 'public');
 
         $penyewa = Penyewa::create([
             'nama_penyewa' => $validated['nama_penyewa'],
@@ -83,6 +90,7 @@ class AuthPenyewaController extends Controller
             'email'        => $validated['email'],
             'password'     => $validated['password'], // auto-hashed via cast
             'alamat'       => $validated['alamat'] ?? null,
+            'foto_ktp'     => $ktpPath,
             'status_sewa'  => 'Aktif',
         ]);
 

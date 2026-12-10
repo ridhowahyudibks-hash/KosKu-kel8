@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Buat Kata Sandi Baru - {{ config('app.name', 'KosKu') }}</title>
+    <title>Buat Kata Sandi Baru - {{ config('app.name', 'Kos Griya Putri Berkat Yakin') }}</title>
 
     <!-- Google Fonts: Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -57,7 +57,7 @@
                         <i class="fa-solid fa-house-chimney-user text-lg"></i>
                     </div>
                     <div>
-                        <span class="text-2xl font-black tracking-tight text-white">Kos<span class="text-accent">Ku</span></span>
+                        <span class="text-2xl font-black tracking-tight text-white">Griya<span class="text-accent">Putri</span></span>
                         <span class="text-[10px] font-bold text-slate-400 block -mt-1 tracking-wider uppercase">Portal Penghuni</span>
                     </div>
                 </a>
@@ -90,7 +90,7 @@
             </div>
 
             <div class="relative z-10 pt-4 border-t border-slate-800 text-[11px] text-slate-400 flex items-center justify-between">
-                <span>&copy; {{ date('Y') }} KosKu Residence</span>
+                <span>&copy; {{ date('Y') }} Kos Griya Putri Berkat Yakin</span>
                 <span class="flex items-center gap-1.5"><i class="fa-solid fa-lock text-emerald-400"></i> Enkripsi Aman</span>
             </div>
         </div>

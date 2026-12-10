@@ -22,21 +22,21 @@ class DatabaseSeeder extends Seeder
     {
         // 1. Admin User (FR01)
         User::create([
-            'name' => 'Pengelola KosKu',
+            'name' => 'Pengelola Kos Griya Putri Berkat Yakin',
             'username' => 'admin',
-            'email' => 'admin@kosku.com',
+            'email' => 'admin@griyaputri.com',
             'role' => 'Admin',
             'password' => Hash::make('admin123'),
         ]);
 
         // 2. Pengaturan
         $settings = [
-            'nama_kos' => 'KosKu Residence Bengkalis',
+            'nama_kos' => 'Kos Griya Putri Berkat Yakin',
             'alamat_kos' => 'Jl. Bathin Alam No. 45, Bengkalis, Riau',
             'no_wa_admin' => '6281234567890',
-            'nama_pemilik' => 'Zuliar Efendi, M.Kom',
+            'nama_pemilik' => 'Pengelola Griya Putri Berkat Yakin',
             'wa_token' => '',
-            'no_rekening' => 'BCA 1234-567-890 a/n KosKu Residence',
+            'no_rekening' => 'BCA 1234-567-890 a/n Kos Griya Putri Berkat Yakin',
         ];
         foreach ($settings as $k => $v) {
             Pengaturan::setVal($k, $v);

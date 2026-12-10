@@ -13,7 +13,7 @@ class NotifikasiController extends Controller
     {
         $logNotifikasi = Notifikasi::with('penyewa')->latest()->get();
         $listPenyewa = Penyewa::with('kamar')->where('status_sewa', 'Aktif')->get();
-        $kosName = Pengaturan::getVal('nama_kos', 'KosKu Residence');
+        $kosName = Pengaturan::getVal('nama_kos', 'Kos Griya Putri Berkat Yakin');
 
         return view('admin.notifikasi.index', compact('logNotifikasi', 'listPenyewa', 'kosName'));
     }

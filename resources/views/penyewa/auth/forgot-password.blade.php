@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lupa Kata Sandi Penyewa - {{ config('app.name', 'KosKu') }}</title>
+    <title>Lupa Kata Sandi Penyewa - {{ config('app.name', 'Kos Griya Putri Berkat Yakin') }}</title>
 
     <!-- Google Fonts: Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -57,7 +57,7 @@
                         <i class="fa-solid fa-house-chimney-user text-lg"></i>
                     </div>
                     <div>
-                        <span class="text-2xl font-black tracking-tight text-white">Kos<span class="text-accent">Ku</span></span>
+                        <span class="text-2xl font-black tracking-tight text-white">Griya<span class="text-accent">Putri</span></span>
                         <span class="text-[10px] font-bold text-slate-400 block -mt-1 tracking-wider uppercase">Portal Penghuni</span>
                     </div>
                 </a>
@@ -96,7 +96,7 @@
             </div>
 
             <div class="relative z-10 pt-4 border-t border-slate-800 text-[11px] text-slate-400 flex items-center justify-between">
-                <span>&copy; {{ date('Y') }} KosKu Residence</span>
+                <span>&copy; {{ date('Y') }} Kos Griya Putri Berkat Yakin</span>
                 <span class="flex items-center gap-1.5"><i class="fa-solid fa-lock text-emerald-400"></i> Enkripsi Aman</span>
             </div>
         </div>
@@ -110,7 +110,7 @@
                         <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-primary to-secondary flex items-center justify-center text-white">
                             <i class="fa-solid fa-house-chimney-user text-base"></i>
                         </div>
-                        <span class="text-xl font-black text-primary">Kos<span class="text-secondary">Ku</span></span>
+                        <span class="text-xl font-black text-primary">Griya<span class="text-secondary">Putri</span></span>
                     </a>
                     <a href="{{ route('penyewa.login') }}" class="text-xs text-textmuted hover:text-textmain font-semibold">
                         <i class="fa-solid fa-arrow-left mr-1"></i> Login
@@ -196,7 +196,7 @@
             <div class="pt-6 text-center text-xs text-textmuted flex items-center justify-center gap-4">
                 <a href="{{ route('public.home') }}" class="hover:text-textmain transition-colors inline-flex items-center gap-1.5">
                     <i class="fa-solid fa-arrow-left text-[10px]"></i>
-                    Beranda KosKu
+                    Beranda Kos Griya Putri Berkat Yakin
                 </a>
             </div>
         </div>

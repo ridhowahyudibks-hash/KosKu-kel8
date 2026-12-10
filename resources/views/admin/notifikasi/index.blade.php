@@ -121,7 +121,7 @@
                 <div>
                     <h3 class="text-lg font-black text-white">Integrasi WhatsApp Gateway</h3>
                     <p class="text-xs text-slate-300 mt-1 leading-relaxed">
-                        Sistem KosKu mendukung pengiriman otomatis dua jalur: <strong>Fonnte API Gateway</strong> (latar belakang) dan <strong>WhatsApp Direct</strong> (membuka aplikasi WA penerima).
+                        Sistem Kos Griya Putri Berkat Yakin mendukung pengiriman otomatis dua jalur: <strong>Fonnte API Gateway</strong> (latar belakang) dan <strong>WhatsApp Direct</strong> (membuka aplikasi WA penerima).
                     </p>
                 </div>
 

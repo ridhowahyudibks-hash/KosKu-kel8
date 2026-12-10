@@ -52,7 +52,7 @@
                 <tbody class="divide-y divide-lineborder">
                     @forelse ($listPembayaran as $pb)
                         @php 
-                            $pesanWA = "Halo " . ($pb->penyewa->nama_penyewa ?? 'Penghuni') . ", terima kasih! Pembayaran sewa kos Kamar " . ($pb->kamar->nomor_kamar ?? '-') . " periode " . $pb->bulan_tagihan . " sebesar " . rupiah($pb->jumlah_bayar) . " telah kami terima dengan status " . strtoupper($pb->status_bayar) . ". - Pengelola " . config('app.name', 'KosKu');
+                            $pesanWA = "Halo " . ($pb->penyewa->nama_penyewa ?? 'Penghuni') . ", terima kasih! Pembayaran sewa kos Kamar " . ($pb->kamar->nomor_kamar ?? '-') . " periode " . $pb->bulan_tagihan . " sebesar " . rupiah($pb->jumlah_bayar) . " telah kami terima dengan status " . strtoupper($pb->status_bayar) . ". - Pengelola " . config('app.name', 'Kos Griya Putri Berkat Yakin');
                             $linkWA = \App\Models\Notifikasi::createWhatsAppLink($pb->penyewa->no_telepon ?? '', $pesanWA);
                         @endphp
                         <tr class="hover:bg-bglight/60 transition-colors">

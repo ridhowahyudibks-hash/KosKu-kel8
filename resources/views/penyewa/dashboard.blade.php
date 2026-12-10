@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>Portal Penghuni - {{ config('app.name', 'KosKu') }}</title>
+    <title>Portal Penghuni - {{ config('app.name', 'Kos Griya Putri Berkat Yakin') }}</title>
     
     <!-- Google Fonts: Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -16,6 +16,9 @@
     
     <!-- SweetAlert2 -->
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <!-- AOS (Animate On Scroll) -->
+    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css" />
 
     <!-- Tailwind CSS with Custom Brand Theme -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -49,7 +52,22 @@
         }
     </script>
     <style>
-        body { font-family: 'Inter', sans-serif; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Inter', sans-serif;
+            overflow-x: clip;
+        }
+        html:not(.aos-ready) [data-aos] {
+            opacity: 1 !important;
+            transform: none !important;
+        }
+        @keyframes pageEnter {
+            from { opacity: 0.85; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        main {
+            animation: pageEnter 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
         .custom-scrollbar::-webkit-scrollbar { width: 6px; height: 6px; }
         .custom-scrollbar::-webkit-scrollbar-track { background: #f1f5f9; }
         .custom-scrollbar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
@@ -68,7 +86,7 @@
                 </div>
                 <div>
                     <span class="text-xl font-black tracking-tight text-primary flex items-center gap-1">
-                        Kos<span class="text-secondary">Ku</span>
+                        Griya<span class="text-secondary">Putri</span>
                     </span>
                     <span class="text-[10px] font-bold text-textmuted block -mt-1 uppercase tracking-wider">Portal Penghuni Kos</span>
                 </div>
@@ -133,11 +151,11 @@
         @endif
 
         <!-- Greeting & Quick Action Banner -->
-        <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 bg-surface p-7 sm:p-8 rounded-3xl border border-lineborder shadow-soft">
+        <div data-aos="fade-up" class="flex flex-col md:flex-row md:items-center justify-between gap-6 bg-surface p-7 sm:p-8 rounded-3xl border border-lineborder shadow-soft">
             <div class="space-y-1.5">
                 <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold bg-blue-50 text-secondary border border-blue-200">
                     <span class="w-2 h-2 rounded-full bg-secondary animate-pulse"></span>
-                    <span>Penghuni Resmi KosKu</span>
+                    <span>Penghuni Resmi Kos Griya Putri Berkat Yakin</span>
                 </div>
                 <h1 class="text-2xl sm:text-3xl font-black text-textmain tracking-tight">
                     Halo, <span class="text-secondary">{{ $penyewa->nama_penyewa }}</span> 👋
@@ -165,7 +183,7 @@
                     $cleanWa = preg_replace('/[^0-9]/', '', $waAdmin);
                     if (str_starts_with($cleanWa, '0')) $cleanWa = '62' . substr($cleanWa, 1);
                     $kamarNo = $penyewa->kamar->nomor_kamar ?? 'Calon Penghuni';
-                    $laporMsg = "Halo Pengelola " . ($settings['nama_kos'] ?? 'KosKu') . ", saya {$penyewa->nama_penyewa} penghuni Kamar {$kamarNo}. Saya ingin bertanya / konfirmasi:...";
+                    $laporMsg = "Halo Pengelola " . ($settings['nama_kos'] ?? 'Kos Griya Putri Berkat Yakin') . ", saya {$penyewa->nama_penyewa} penghuni Kamar {$kamarNo}. Saya ingin bertanya / konfirmasi:...";
                     $waHelpUrl = "https://api.whatsapp.com/send?phone={$cleanWa}&text=" . urlencode($laporMsg);
                 @endphp
                 <a href="{{ $waHelpUrl }}" target="_blank" class="inline-flex items-center gap-2 px-4 py-3 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-bold rounded-2xl transition-all">
@@ -338,7 +356,7 @@
                 <div class="p-4 bg-bglight border-t border-lineborder text-xs">
                     <span class="text-[10px] font-bold text-textmuted uppercase tracking-wider block mb-1">Rekening Tujuan Pembayaran Sewa:</span>
                     <div class="flex items-center justify-between bg-surface p-3 rounded-xl border border-lineborder">
-                        <span class="font-bold text-textmain">{{ $settings['no_rekening'] ?? 'BCA 1234-567-890 a/n KosKu Residence' }}</span>
+                        <span class="font-bold text-textmain">{{ $settings['no_rekening'] ?? 'BCA 1234-567-890 a/n Kos Griya Putri Berkat Yakin' }}</span>
                         <button onclick="navigator.clipboard.writeText('{{ $settings['no_rekening'] ?? '' }}'); Swal.fire({toast:true, position:'top-end', icon:'success', title:'Nomor rekening disalin!', showConfirmButton:false, timer:1500});" class="text-secondary hover:text-secondary-dark font-bold text-xs flex items-center gap-1 px-2 py-1 rounded-lg bg-blue-50 border border-blue-200">
                             <i class="fa-regular fa-copy"></i> Salin
                         </button>
@@ -529,7 +547,7 @@
                         </div>
                         <div class="pt-2 border-t border-blue-200/60 text-[11px] text-textmain">
                             <span class="text-textmuted">Rekening Tujuan Pengelola:</span>
-                            <strong class="block text-secondary font-bold mt-0.5">{{ $settings['no_rekening'] ?? 'BCA 1234-567-890 a/n KosKu Residence' }}</strong>
+                            <strong class="block text-secondary font-bold mt-0.5">{{ $settings['no_rekening'] ?? 'BCA 1234-567-890 a/n Kos Griya Putri Berkat Yakin' }}</strong>
                         </div>
                     </div>
 
@@ -686,7 +704,7 @@
     <!-- Footer -->
     <footer class="border-t border-lineborder bg-surface mt-10">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between text-xs text-textmuted gap-3">
-            <span>&copy; {{ date('Y') }} {{ $settings['nama_kos'] ?? 'KosKu Residence' }} — Portal Mandiri Penghuni Kos</span>
+            <span>&copy; {{ date('Y') }} {{ $settings['nama_kos'] ?? 'Kos Griya Putri Berkat Yakin' }} — Portal Mandiri Penghuni Kos</span>
             <div class="flex items-center gap-4">
                 <a href="{{ route('public.home') }}" class="hover:text-secondary transition-colors inline-flex items-center gap-1.5">
                     <i class="fa-solid fa-globe text-secondary text-xs"></i>
@@ -720,6 +738,23 @@
         function closePreview() {
             document.getElementById('modalPreview').classList.add('hidden');
         }
+    </script>
+
+    <!-- AOS JS -->
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            if (typeof AOS !== 'undefined') {
+                document.documentElement.classList.add('aos-ready');
+                AOS.init({
+                    duration: 550,
+                    easing: 'ease-out-cubic',
+                    once: true,
+                    offset: 10,
+                });
+            }
+            document.querySelectorAll('[data-aos]').forEach((el) => el.classList.add('aos-animate'));
+        });
     </script>
 </body>
 </html>

@@ -67,7 +67,7 @@ class DashboardPenyewaController extends Controller
         }
 
         $pembayaran->load(['penyewa', 'kamar']);
-        $kosName = Pengaturan::getVal('nama_kos', 'KosKu Residence');
+        $kosName = Pengaturan::getVal('nama_kos', 'Kos Griya Putri Berkat Yakin');
         $kosAlamat = Pengaturan::getVal('alamat_kos', 'Bengkalis, Riau');
 
         return view('admin.pembayaran.kwitansi', compact('pembayaran', 'kosName', 'kosAlamat'));
@@ -114,7 +114,7 @@ class DashboardPenyewaController extends Controller
         // Catat notifikasi bahwa penyewa telah mengunggah bukti
         $adminWa = Pengaturan::getVal('no_wa_admin', '');
         if ($adminWa) {
-            $pesan = "Halo Admin KosKu, penyewa {$penyewa->nama_penyewa} (Kamar " . ($penyewa->kamar->nomor_kamar ?? '-') . ") telah mengunggah konfirmasi pembayaran sewa untuk periode {$validated['bulan_tagihan']} sebesar Rp " . number_format($validated['jumlah_bayar'], 0, ',', '.') . ". Mohon verifikasi di panel admin.";
+            $pesan = "Halo Admin Kos Griya Putri Berkat Yakin, penyewa {$penyewa->nama_penyewa} (Kamar " . ($penyewa->kamar->nomor_kamar ?? '-') . ") telah mengunggah konfirmasi pembayaran sewa untuk periode {$validated['bulan_tagihan']} sebesar Rp " . number_format($validated['jumlah_bayar'], 0, ',', '.') . ". Mohon verifikasi di panel admin.";
             Notifikasi::kirimPesan($adminWa, $pesan, $penyewa->id, 'Tagihan');
         }
 

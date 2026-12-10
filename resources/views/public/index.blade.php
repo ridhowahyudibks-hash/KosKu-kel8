@@ -1,135 +1,81 @@
 @extends('layouts.public', ['title' => 'Hunian Kos Modern & Nyaman'])
 
 @section('content')
-<!-- Hero Section -->
-<section id="beranda" class="hero-pattern text-white py-20 lg:py-28 relative overflow-hidden border-b border-primary-light/40">
-    <!-- Decorative Glow Effects -->
-    <div class="absolute -top-32 -left-32 w-96 h-96 bg-secondary/30 rounded-full blur-3xl pointer-events-none"></div>
-    <div class="absolute top-1/2 -right-32 w-96 h-96 bg-accent/20 rounded-full blur-3xl pointer-events-none"></div>
+@php
+    $kamarKosongCount = $allKamar->where('status_kamar', 'Kosong')->count();
+    $totalKamarCount = $allKamar->count();
+@endphp
 
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
-            
-            <!-- Left Headline & CTA -->
-            <div class="lg:col-span-7 space-y-7 text-center lg:text-left">
-                <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full text-xs font-bold bg-white/10 text-accent border border-accent/30 shadow-inner">
-                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                    <span>Sistem Reservasi & Pengelolaan Kos Modern</span>
-                    <i class="fa-solid fa-arrow-trend-up text-[10px]"></i>
-                </div>
+<!-- Hero Section (Full Background Photo Style) -->
+<section id="beranda" class="relative min-h-[500px] lg:min-h-[560px] flex items-center justify-center text-white overflow-hidden border-b border-primary-light/40">
+    <!-- Background Photo (Slow Ken Burns Cinematic Motion) -->
+    <div class="absolute inset-0 bg-cover bg-center bg-no-repeat animate-ken-burns" style="background-image: url('{{ asset('images/hero-griya-putri.jpg') }}');"></div>
+    <!-- Dark Navy Scrim Overlay for Crisp Readability -->
+    <div class="absolute inset-0 bg-gradient-to-b from-primary/80 via-primary-dark/65 to-primary/85"></div>
 
-                <h1 class="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-[1.15] text-white">
-                    Temukan Kos Impian, <br>
-                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-accent via-blue-300 to-white">
-                        Nyaman, Aman & Terpercaya.
-                    </span>
-                </h1>
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24 relative z-10 text-center">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-bold bg-white/15 backdrop-blur-md text-accent border border-white/20 mb-5">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span>Kos Putri Eksklusif &bull; Bersih, Aman &amp; Strategis</span>
+        </div>
 
-                <p class="text-sm sm:text-base text-slate-300 max-w-2xl mx-auto lg:mx-0 leading-relaxed font-normal">
-                    Pilih kamar favoritmu secara transparan, lakukan pemesanan cepat dengan bukti uang muka (DP), dan pantau konfirmasi resmi langsung via WhatsApp otomatis.
-                </p>
+        <h1 class="text-3xl sm:text-5xl lg:text-[52px] font-black tracking-tight leading-[1.15] text-white drop-shadow-md">
+            Hunian Kos Putri Nyaman <br class="hidden sm:block">
+            <span class="text-accent">Griya Putri Berkat Yakin</span>
+        </h1>
 
-                <!-- Action Button Group -->
-                <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-2">
-                    <a href="#kamar" class="inline-flex items-center gap-2.5 px-7 py-4 bg-secondary hover:bg-secondary-dark active:scale-95 text-white text-sm font-bold rounded-2xl shadow-lg shadow-secondary/40 transition-all group">
-                        <i class="fa-solid fa-magnifying-glass text-xs group-hover:rotate-12 transition-transform"></i>
-                        <span>Pilih Kamar Sekarang</span>
-                    </a>
-                    
-                    <a href="{{ route('public.cek_booking') }}" class="inline-flex items-center gap-2.5 px-6 py-4 bg-white/10 hover:bg-white/20 border border-white/20 text-white text-sm font-semibold rounded-2xl backdrop-blur-md transition-all">
-                        <i class="fa-solid fa-clock-rotate-left text-accent"></i>
-                        <span>Cek Status DP</span>
-                    </a>
+        <p class="mt-5 text-sm sm:text-base lg:text-lg text-slate-100 max-w-2xl mx-auto leading-relaxed font-normal drop-shadow">
+            Kos Griya Putri Berkat Yakin menyediakan kamar yang bersih, aman, dan strategis dengan pemesanan online, verifikasi DP cepat, serta kwitansi digital resmi.
+        </p>
 
-                    @if(!Auth::guard('penyewa')->check() && !Auth::guard('web')->check())
-                        <a href="{{ route('penyewa.register') }}" class="inline-flex items-center gap-2 px-5 py-4 text-xs font-semibold text-slate-300 hover:text-white transition-colors">
-                            <i class="fa-solid fa-user-plus text-accent"></i>
-                            <span>Daftar Akun Penghuni</span>
-                        </a>
-                    @endif
-                </div>
+        <!-- Action Button Group -->
+        <div class="mt-8 flex flex-wrap items-center justify-center gap-4">
+            <a href="#kamar" class="inline-flex items-center gap-2.5 px-7 py-3.5 bg-secondary hover:bg-secondary-dark active:scale-95 text-white text-sm font-bold rounded-xl shadow-lg shadow-secondary/40 transition-all">
+                <span>Pilih Kamar Sekarang</span>
+            </a>
 
-                <!-- Trust Badges -->
-                <div class="pt-6 border-t border-slate-700/60 grid grid-cols-3 gap-4 text-left">
-                    <div>
-                        <div class="text-2xl font-black text-white">100%</div>
-                        <div class="text-[11px] text-slate-400">Verifikasi Resmi Admin</div>
-                    </div>
-                    <div>
-                        <div class="text-2xl font-black text-accent">24/7</div>
-                        <div class="text-[11px] text-slate-400">Notifikasi WA Gateway</div>
-                    </div>
-                    <div>
-                        <div class="text-2xl font-black text-emerald-400">Online</div>
-                        <div class="text-[11px] text-slate-400">Kwitansi Digital Sah</div>
-                    </div>
-                </div>
+            <a href="{{ route('public.cek_booking') }}" class="inline-flex items-center gap-2 px-7 py-3.5 bg-white hover:bg-slate-100 active:scale-95 text-textmain text-sm font-bold rounded-xl shadow-lg transition-all">
+                <span>Cek Status Booking</span>
+                <i class="fa-solid fa-arrow-right text-xs"></i>
+            </a>
+        </div>
+
+        <!-- Compact Pill Badges (Live DB Status + Trust Indicators) -->
+        <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+            <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/95 text-textmain text-xs font-bold shadow-md backdrop-blur">
+                <i class="fa-solid fa-circle-check text-emerald-500"></i>
+                <span>{{ $kamarKosongCount }} dari {{ $totalKamarCount }} Kamar Tersedia</span>
+            </span>
+
+            <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/95 text-textmain text-xs font-bold shadow-md backdrop-blur">
+                <i class="fa-solid fa-circle-check text-emerald-500"></i>
+                <span>Booking Online & Verifikasi Cepat</span>
+            </span>
+
+            <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/95 text-textmain text-xs font-bold shadow-md backdrop-blur">
+                <i class="fa-solid fa-circle-check text-emerald-500"></i>
+                <span>Lingkungan Aman Khusus Putri</span>
+            </span>
+        </div>
+
+        <!-- Floating Glassmorphism Quick Stats Strip -->
+        <div class="mt-10 max-w-3xl mx-auto grid grid-cols-2 sm:grid-cols-4 gap-3 bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-4 shadow-2xl">
+            <div class="text-center px-2 py-1">
+                <div class="text-xl sm:text-2xl font-black text-accent">{{ $kamarKosongCount }} Unit</div>
+                <div class="text-[11px] text-slate-200 font-medium">Kamar Siap Huni</div>
             </div>
-
-            <!-- Right Live Unit Summary Card -->
-            <div class="lg:col-span-5">
-                <div class="bg-primary-dark/80 border border-primary-light/60 rounded-3xl p-6 sm:p-8 shadow-2xl backdrop-blur-2xl relative overflow-hidden">
-                    <div class="absolute -top-12 -right-12 w-40 h-40 bg-secondary/20 rounded-full blur-2xl pointer-events-none"></div>
-
-                    <div class="flex items-center justify-between pb-5 border-b border-slate-700/80 mb-6">
-                        <div>
-                            <span class="text-[11px] uppercase tracking-wider font-extrabold text-accent block">Ketersediaan Unit</span>
-                            <h3 class="text-base sm:text-lg font-bold text-white mt-0.5">Status Kamar Hari Ini</h3>
-                        </div>
-                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
-                            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span> Realtime DB
-                        </span>
-                    </div>
-
-                    @php
-                        $kamarKosongCount = $allKamar->where('status_kamar', 'Kosong')->count();
-                        $kamarTerisiCount = $allKamar->where('status_kamar', 'Terisi')->count();
-                        $kamarBookingCount = $allKamar->where('status_kamar', 'Booking')->count();
-                        $totalKamarCount = $allKamar->count();
-                    @endphp
-
-                    <div class="grid grid-cols-2 gap-3.5 mb-5">
-                        <div class="bg-primary/90 p-4 rounded-2xl border border-primary-light/50 text-center">
-                            <span class="text-3xl sm:text-4xl font-black text-emerald-400 block tracking-tight">
-                                {{ $kamarKosongCount }}
-                            </span>
-                            <span class="text-xs font-semibold text-slate-300 block mt-1">Kamar Kosong</span>
-                            <span class="text-[10px] text-slate-400 block mt-0.5">Siap langsung huni</span>
-                        </div>
-                        <div class="bg-primary/90 p-4 rounded-2xl border border-primary-light/50 text-center">
-                            <span class="text-3xl sm:text-4xl font-black text-accent block tracking-tight">
-                                {{ $totalKamarCount }}
-                            </span>
-                            <span class="text-xs font-semibold text-slate-300 block mt-1">Total Kapasitas</span>
-                            <span class="text-[10px] text-slate-400 block mt-0.5">Seluruh unit kos</span>
-                        </div>
-                    </div>
-
-                    <div class="space-y-2.5 mb-6 text-xs text-slate-300">
-                        <div class="flex items-center justify-between p-3 rounded-xl bg-slate-900/60 border border-slate-800">
-                            <span class="flex items-center gap-2">
-                                <span class="w-2.5 h-2.5 rounded-full bg-blue-500"></span> Kamar Terisi
-                            </span>
-                            <span class="font-bold text-white">{{ $kamarTerisiCount }} Unit</span>
-                        </div>
-                        <div class="flex items-center justify-between p-3 rounded-xl bg-slate-900/60 border border-slate-800">
-                            <span class="flex items-center gap-2">
-                                <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span> Menunggu Konfirmasi DP
-                            </span>
-                            <span class="font-bold text-amber-300">{{ $kamarBookingCount }} Unit</span>
-                        </div>
-                    </div>
-
-                    <!-- Highlight Message -->
-                    <div class="p-3.5 rounded-2xl bg-secondary/15 border border-secondary/30 text-xs text-blue-200 flex items-start gap-3">
-                        <i class="fa-solid fa-shield-halved text-accent text-base mt-0.5 flex-shrink-0"></i>
-                        <p class="leading-relaxed">
-                            Pemesanan kamar aman & tercatat resmi di database. Uang Muka (DP) langsung diverifikasi admin secara transparan.
-                        </p>
-                    </div>
-                </div>
+            <div class="text-center px-2 py-1 sm:border-l border-white/15">
+                <div class="text-xl sm:text-2xl font-black text-white">{{ $totalKamarCount }} Kamar</div>
+                <div class="text-[11px] text-slate-200 font-medium">Total Kapasitas</div>
             </div>
-
+            <div class="text-center px-2 py-1 sm:border-l border-white/15">
+                <div class="text-xl sm:text-2xl font-black text-emerald-400">24/7</div>
+                <div class="text-[11px] text-slate-200 font-medium">CCTV & Keamanan</div>
+            </div>
+            <div class="text-center px-2 py-1 sm:border-l border-white/15">
+                <div class="text-xl sm:text-2xl font-black text-white">100%</div>
+                <div class="text-[11px] text-slate-200 font-medium">Khusus Putri</div>
+            </div>
         </div>
     </div>
 </section>
@@ -165,20 +111,20 @@
     </script>
 @endif
 
-<!-- Keunggulan KosKu Section -->
-<section id="keunggulan" class="py-16 bg-surface border-b border-lineborder">
+<!-- Keunggulan Kos Griya Putri Berkat Yakin Section -->
+<section id="keunggulan" class="scroll-mt-24 py-16 bg-surface border-b border-lineborder">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center max-w-3xl mx-auto mb-12">
+        <div data-aos="fade-up" class="text-center max-w-3xl mx-auto mb-12">
             <span class="text-xs font-black uppercase tracking-widest text-secondary bg-blue-50 px-3.5 py-1.5 rounded-full border border-blue-200">
-                Mengapa Memilih KosKu?
+                Keunggulan Kami
             </span>
-            <h2 class="text-2xl sm:text-4xl font-black text-textmain mt-3">Keunggulan Standar Hunian & Sistem</h2>
-            <p class="text-xs sm:text-sm text-textmuted mt-2">Kombinasi hunian berkualitas premium dengan kemudahan pengelolaan berbasis teknologi modern.</p>
+            <h2 class="text-2xl sm:text-4xl font-black text-textmain mt-3">Mengapa Memilih Griya Putri Berkat Yakin?</h2>
+            <p class="text-xs sm:text-sm text-textmuted mt-2">Kombinasi hunian putri yang nyaman dan aman dengan kemudahan sistem pemesanan serta pembayaran modern.</p>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             <!-- Feature 1 -->
-            <div class="p-6 rounded-2xl bg-bglight border border-lineborder hover:border-secondary/40 hover:shadow-card transition-all group">
+            <div data-aos="fade-up" data-aos-delay="50" class="p-6 rounded-2xl bg-bglight border border-lineborder hover:border-secondary/40 hover:shadow-card transition-all group">
                 <div class="w-12 h-12 rounded-xl bg-blue-100 text-secondary flex items-center justify-center text-xl mb-4 group-hover:scale-110 transition-transform">
                     <i class="fa-solid fa-bolt"></i>
                 </div>
@@ -187,7 +133,7 @@
             </div>
 
             <!-- Feature 2 -->
-            <div class="p-6 rounded-2xl bg-bglight border border-lineborder hover:border-secondary/40 hover:shadow-card transition-all group">
+            <div data-aos="fade-up" data-aos-delay="100" class="p-6 rounded-2xl bg-bglight border border-lineborder hover:border-secondary/40 hover:shadow-card transition-all group">
                 <div class="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-xl mb-4 group-hover:scale-110 transition-transform">
                     <i class="fa-brands fa-whatsapp"></i>
                 </div>
@@ -196,7 +142,7 @@
             </div>
 
             <!-- Feature 3 -->
-            <div class="p-6 rounded-2xl bg-bglight border border-lineborder hover:border-secondary/40 hover:shadow-card transition-all group">
+            <div data-aos="fade-up" data-aos-delay="150" class="p-6 rounded-2xl bg-bglight border border-lineborder hover:border-secondary/40 hover:shadow-card transition-all group">
                 <div class="w-12 h-12 rounded-xl bg-indigo-100 text-indigo-600 flex items-center justify-center text-xl mb-4 group-hover:scale-110 transition-transform">
                     <i class="fa-solid fa-receipt"></i>
                 </div>
@@ -205,7 +151,7 @@
             </div>
 
             <!-- Feature 4 -->
-            <div class="p-6 rounded-2xl bg-bglight border border-lineborder hover:border-secondary/40 hover:shadow-card transition-all group">
+            <div data-aos="fade-up" data-aos-delay="200" class="p-6 rounded-2xl bg-bglight border border-lineborder hover:border-secondary/40 hover:shadow-card transition-all group">
                 <div class="w-12 h-12 rounded-xl bg-sky-100 text-sky-600 flex items-center justify-center text-xl mb-4 group-hover:scale-110 transition-transform">
                     <i class="fa-solid fa-shield-halved"></i>
                 </div>
@@ -214,7 +160,7 @@
             </div>
 
             <!-- Feature 5 -->
-            <div class="p-6 rounded-2xl bg-bglight border border-lineborder hover:border-secondary/40 hover:shadow-card transition-all group">
+            <div data-aos="fade-up" data-aos-delay="250" class="p-6 rounded-2xl bg-bglight border border-lineborder hover:border-secondary/40 hover:shadow-card transition-all group">
                 <div class="w-12 h-12 rounded-xl bg-purple-100 text-purple-600 flex items-center justify-center text-xl mb-4 group-hover:scale-110 transition-transform">
                     <i class="fa-solid fa-wifi"></i>
                 </div>
@@ -223,7 +169,7 @@
             </div>
 
             <!-- Feature 6 -->
-            <div class="p-6 rounded-2xl bg-bglight border border-lineborder hover:border-secondary/40 hover:shadow-card transition-all group">
+            <div data-aos="fade-up" data-aos-delay="300" class="p-6 rounded-2xl bg-bglight border border-lineborder hover:border-secondary/40 hover:shadow-card transition-all group">
                 <div class="w-12 h-12 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center text-xl mb-4 group-hover:scale-110 transition-transform">
                     <i class="fa-solid fa-mobile-screen-button"></i>
                 </div>
@@ -231,21 +177,79 @@
                 <p class="text-xs text-textmuted leading-relaxed">Penghuni kos memiliki akun pribadi untuk memantau masa sewa, konfirmasi transfer bulanan, dan histori transaksi.</p>
             </div>
         </div>
+
+        <!-- Architectural Property Spotlight Showcase -->
+        <div data-aos="fade-up" data-aos-delay="100" class="mt-14 bg-gradient-to-br from-primary via-primary-dark to-slate-900 rounded-3xl p-6 sm:p-10 text-white shadow-2xl border border-primary-light/40 overflow-hidden relative">
+            <div class="absolute -top-24 -right-24 w-72 h-72 bg-secondary/30 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
+                <div class="lg:col-span-6">
+                    <div class="relative rounded-2xl overflow-hidden shadow-2xl border border-white/15 group">
+                        <img src="{{ asset('images/hero-griya-putri.jpg') }}" alt="Suasana Kos Griya Putri Berkat Yakin" class="w-full h-64 sm:h-80 object-cover group-hover:scale-105 transition-transform duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-primary/80 via-transparent to-transparent"></div>
+                        <div class="absolute bottom-4 left-4 right-4 flex items-center justify-between">
+                            <span class="px-3 py-1.5 rounded-xl bg-white/95 text-primary text-xs font-extrabold shadow">
+                                <i class="fa-solid fa-building-circle-check text-secondary mr-1"></i>
+                                Bangunan 2 Lantai Tertata Rapi
+                            </span>
+                            <span class="px-3 py-1.5 rounded-xl bg-emerald-500 text-white text-xs font-bold shadow">
+                                Khusus Putri
+                            </span>
+                        </div>
+                    </div>
+                </div>
+                <div class="lg:col-span-6 space-y-5">
+                    <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold bg-white/10 text-accent border border-white/15">
+                        <i class="fa-solid fa-sparkles"></i>
+                        <span>Galeri &amp; Suasana Lingkungan</span>
+                    </span>
+                    <h3 class="text-2xl sm:text-3xl font-black leading-tight text-white">
+                        Lingkungan Bersih, Terang &amp; Nyaman untuk Belajar Maupun Istirahat
+                    </h3>
+                    <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                        Koridor dua lantai yang luas dengan pencahayaan alami, area parkir motor beratap di dalam gedung, serta pengawasan keamanan agar penghuni merasa tenang seperti di rumah sendiri.
+                    </p>
+                    <div class="grid grid-cols-2 gap-3 text-xs">
+                        <div class="flex items-center gap-2.5 bg-white/10 rounded-xl p-3 border border-white/10">
+                            <i class="fa-solid fa-sun text-amber-300 text-sm"></i>
+                            <span class="font-semibold">Sirkulasi Udara Baik</span>
+                        </div>
+                        <div class="flex items-center gap-2.5 bg-white/10 rounded-xl p-3 border border-white/10">
+                            <i class="fa-solid fa-motorcycle text-accent text-sm"></i>
+                            <span class="font-semibold">Parkir Dalam Beratap</span>
+                        </div>
+                        <div class="flex items-center gap-2.5 bg-white/10 rounded-xl p-3 border border-white/10">
+                            <i class="fa-solid fa-shield-halved text-emerald-400 text-sm"></i>
+                            <span class="font-semibold">Akses Aman &amp; Tertib</span>
+                        </div>
+                        <div class="flex items-center gap-2.5 bg-white/10 rounded-xl p-3 border border-white/10">
+                            <i class="fa-solid fa-broom text-sky-300 text-sm"></i>
+                            <span class="font-semibold">Area Umum Terawat</span>
+                        </div>
+                    </div>
+                    <div class="pt-1">
+                        <a href="#kamar" class="inline-flex items-center gap-2 px-6 py-3 bg-secondary hover:bg-secondary-dark text-white text-xs font-bold rounded-xl shadow-lg shadow-secondary/30 transition-all">
+                            <span>Lihat Kamar Tersedia</span>
+                            <i class="fa-solid fa-arrow-down text-[11px]"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
     </div>
 </section>
 
 <!-- Rooms Catalog Section (FR02, FR05) -->
-<section id="kamar" class="py-20 bg-bglight">
+<section id="kamar" class="scroll-mt-24 py-20 bg-bglight">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         <!-- Header & Live Filter -->
-        <div class="flex flex-col lg:flex-row lg:items-end justify-between mb-10 gap-6">
+        <div data-aos="fade-up" class="flex flex-col lg:flex-row lg:items-end justify-between mb-10 gap-6">
             <div>
                 <span class="text-xs font-black uppercase tracking-widest text-secondary bg-blue-50 px-3.5 py-1.5 rounded-full border border-blue-200">
                     Katalog Kamar
                 </span>
-                <h2 class="text-2xl sm:text-4xl font-black text-textmain mt-2">Daftar Pilihan Kamar KosKu</h2>
-                <p class="text-xs sm:text-sm text-textmuted mt-1">Pilih kamar yang sesuai dengan preferensi, fasilitas, dan anggaran bulanan Anda.</p>
+                <h2 class="text-2xl sm:text-3xl lg:text-4xl font-black text-textmain mt-2.5">Pilihan Kamar Tersedia</h2>
+                <p class="text-xs sm:text-sm text-textmuted mt-1">Pilih unit kamar di Kos Griya Putri Berkat Yakin sesuai fasilitas dan anggaran Anda.</p>
             </div>
             
             <!-- Search & Filters -->
@@ -274,7 +278,7 @@
                     $isAvailable = strtolower($km->status_kamar) === 'kosong';
                     $tipe = $km->tipe_kamar ?? 'Standar';
                 @endphp
-                <div class="kamar-card bg-surface rounded-3xl border border-lineborder shadow-soft hover:shadow-card hover:border-secondary/30 transition-all flex flex-col justify-between group overflow-hidden"
+                <div data-aos="fade-up" data-aos-delay="{{ ($loop->index % 3) * 100 }}" class="kamar-card bg-surface rounded-3xl border border-lineborder shadow-soft hover:shadow-2xl hover:-translate-y-1.5 hover:border-secondary/40 transition-all duration-300 flex flex-col justify-between group overflow-hidden"
                      data-nomor="{{ strtolower($km->nomor_kamar) }}"
                      data-tipe="{{ $tipe }}"
                      data-status="{{ strtolower($km->status_kamar) }}"
@@ -287,7 +291,7 @@
                             @else
                                 <div class="w-full h-full flex flex-col items-center justify-center bg-gradient-to-tr from-slate-100 via-blue-50 to-slate-200 text-slate-400">
                                     <i class="fa-solid fa-bed text-5xl mb-2 text-slate-300"></i>
-                                    <span class="text-xs font-semibold text-slate-400">KosKu Premium Room</span>
+                                    <span class="text-xs font-semibold text-slate-400">Kamar Kos Griya Putri Berkat Yakin</span>
                                 </div>
                             @endif
 
@@ -318,10 +322,23 @@
                             </div>
 
                             <div>
-                                <span class="text-[11px] font-bold text-textmuted uppercase tracking-wider block mb-1">Fasilitas Ruangan:</span>
-                                <p class="text-xs text-slate-600 line-clamp-3 leading-relaxed">
-                                    {{ $km->fasilitas ?: 'Kasur springbed, lemari pakaian, meja belajar, WiFi internet gratis.' }}
-                                </p>
+                                <span class="text-[11px] font-bold text-textmuted uppercase tracking-wider block mb-2">Fasilitas Ruangan:</span>
+                                @php
+                                    $fasilitasList = array_filter(array_map('trim', explode(',', $km->fasilitas ?: 'Kasur Springbed, Lemari Pakaian, Meja Belajar, WiFi Gratis')));
+                                @endphp
+                                <div class="flex flex-wrap gap-1.5">
+                                    @foreach (array_slice($fasilitasList, 0, 4) as $fas)
+                                        <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-bglight text-primary border border-lineborder">
+                                            <i class="fa-solid fa-check text-[9px] text-secondary"></i>
+                                            {{ $fas }}
+                                        </span>
+                                    @endforeach
+                                    @if (count($fasilitasList) > 4)
+                                        <span class="inline-flex items-center px-2 py-1 rounded-lg text-[11px] font-bold bg-blue-50 text-secondary border border-blue-100">
+                                            +{{ count($fasilitasList) - 4 }} lainnya
+                                        </span>
+                                    @endif
+                                </div>
                             </div>
 
                             @if ($km->keterangan)
@@ -370,9 +387,9 @@
 </section>
 
 <!-- Facilities Highlight Section -->
-<section id="fasilitas" class="py-20 bg-surface border-b border-lineborder">
+<section id="fasilitas" class="scroll-mt-24 py-20 bg-surface border-b border-lineborder">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center max-w-2xl mx-auto mb-14">
+        <div data-aos="fade-up" class="text-center max-w-2xl mx-auto mb-14">
             <span class="text-xs font-black uppercase tracking-widest text-secondary bg-blue-50 px-3.5 py-1.5 rounded-full border border-blue-200">
                 Fasilitas Hunian
             </span>
@@ -381,7 +398,7 @@
         </div>
 
         <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
-            <div class="p-6 rounded-2xl bg-bglight border border-lineborder text-center hover:shadow-soft transition-all">
+            <div data-aos="zoom-in" data-aos-delay="50" class="p-6 rounded-2xl bg-bglight border border-lineborder text-center hover:shadow-soft hover:border-secondary/30 transition-all">
                 <div class="w-14 h-14 mx-auto rounded-2xl bg-blue-100 text-secondary flex items-center justify-center text-2xl mb-4">
                     <i class="fa-solid fa-wifi"></i>
                 </div>
@@ -389,7 +406,7 @@
                 <p class="text-xs text-textmuted mt-1">Akses internet stabil tanpa FUP 24 jam</p>
             </div>
 
-            <div class="p-6 rounded-2xl bg-bglight border border-lineborder text-center hover:shadow-soft transition-all">
+            <div data-aos="zoom-in" data-aos-delay="100" class="p-6 rounded-2xl bg-bglight border border-lineborder text-center hover:shadow-soft hover:border-secondary/30 transition-all">>
                 <div class="w-14 h-14 mx-auto rounded-2xl bg-indigo-100 text-indigo-600 flex items-center justify-center text-2xl mb-4">
                     <i class="fa-solid fa-shower"></i>
                 </div>
@@ -397,7 +414,7 @@
                 <p class="text-xs text-textmuted mt-1">Sanitasi terawat dengan opsi water heater</p>
             </div>
 
-            <div class="p-6 rounded-2xl bg-bglight border border-lineborder text-center hover:shadow-soft transition-all">
+            <div data-aos="zoom-in" data-aos-delay="150" class="p-6 rounded-2xl bg-bglight border border-lineborder text-center hover:shadow-soft hover:border-secondary/30 transition-all">>
                 <div class="w-14 h-14 mx-auto rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-2xl mb-4">
                     <i class="fa-solid fa-video"></i>
                 </div>
@@ -405,7 +422,7 @@
                 <p class="text-xs text-textmuted mt-1">Pengawasan 24 jam dan akses kunci gerbang</p>
             </div>
 
-            <div class="p-6 rounded-2xl bg-bglight border border-lineborder text-center hover:shadow-soft transition-all">
+            <div data-aos="zoom-in" data-aos-delay="200" class="p-6 rounded-2xl bg-bglight border border-lineborder text-center hover:shadow-soft hover:border-secondary/30 transition-all">>
                 <div class="w-14 h-14 mx-auto rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center text-2xl mb-4">
                     <i class="fa-solid fa-motorcycle"></i>
                 </div>
@@ -413,7 +430,7 @@
                 <p class="text-xs text-textmuted mt-1">Area parkir motor & mobil beratap aman</p>
             </div>
 
-            <div class="p-6 rounded-2xl bg-bglight border border-lineborder text-center hover:shadow-soft transition-all">
+            <div data-aos="zoom-in" data-aos-delay="250" class="p-6 rounded-2xl bg-bglight border border-lineborder text-center hover:shadow-soft hover:border-secondary/30 transition-all">>
                 <div class="w-14 h-14 mx-auto rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center text-2xl mb-4">
                     <i class="fa-solid fa-kitchen-set"></i>
                 </div>
@@ -421,7 +438,7 @@
                 <p class="text-xs text-textmuted mt-1">Lengkap dengan kompor gas & kulkas umum</p>
             </div>
 
-            <div class="p-6 rounded-2xl bg-bglight border border-lineborder text-center hover:shadow-soft transition-all">
+            <div data-aos="zoom-in" data-aos-delay="300" class="p-6 rounded-2xl bg-bglight border border-lineborder text-center hover:shadow-soft hover:border-secondary/30 transition-all">>
                 <div class="w-14 h-14 mx-auto rounded-2xl bg-sky-100 text-sky-600 flex items-center justify-center text-2xl mb-4">
                     <i class="fa-solid fa-faucet-drip"></i>
                 </div>
@@ -429,7 +446,7 @@
                 <p class="text-xs text-textmuted mt-1">Pasokan air sumur bor dan filter higienis</p>
             </div>
 
-            <div class="p-6 rounded-2xl bg-bglight border border-lineborder text-center hover:shadow-soft transition-all">
+            <div data-aos="zoom-in" data-aos-delay="350" class="p-6 rounded-2xl bg-bglight border border-lineborder text-center hover:shadow-soft hover:border-secondary/30 transition-all">>
                 <div class="w-14 h-14 mx-auto rounded-2xl bg-teal-100 text-teal-600 flex items-center justify-center text-2xl mb-4">
                     <i class="fa-solid fa-shirt"></i>
                 </div>
@@ -437,7 +454,7 @@
                 <p class="text-xs text-textmuted mt-1">Pakaian aman dari hujan dengan sirkulasi udara baik</p>
             </div>
 
-            <div class="p-6 rounded-2xl bg-bglight border border-lineborder text-center hover:shadow-soft transition-all">
+            <div data-aos="zoom-in" data-aos-delay="400" class="p-6 rounded-2xl bg-bglight border border-lineborder text-center hover:shadow-soft hover:border-secondary/30 transition-all">>
                 <div class="w-14 h-14 mx-auto rounded-2xl bg-purple-100 text-purple-600 flex items-center justify-center text-2xl mb-4">
                     <i class="fa-solid fa-plug-circle-bolt"></i>
                 </div>
@@ -449,19 +466,22 @@
 </section>
 
 <!-- How to Book Guide Section -->
-<section id="cara-booking" class="py-20 bg-bglight border-b border-lineborder">
+<section id="cara-booking" class="scroll-mt-24 py-20 bg-bglight border-b border-lineborder">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center max-w-2xl mx-auto mb-14">
+        <div data-aos="fade-up" class="text-center max-w-2xl mx-auto mb-14">
             <span class="text-xs font-black uppercase tracking-widest text-secondary bg-blue-50 px-3.5 py-1.5 rounded-full border border-blue-200">
                 Alur Praktis
             </span>
-            <h2 class="text-2xl sm:text-4xl font-black text-textmain mt-2">Cara Booking Kamar di KosKu</h2>
-            <p class="text-xs sm:text-sm text-textmuted mt-2">Hanya butuh 4 langkah mudah untuk memastikan kamar impian Anda siap dihuni.</p>
+            <h2 class="text-2xl sm:text-4xl font-black text-textmain mt-3">Cara Booking Kamar</h2>
+            <p class="text-xs sm:text-sm text-textmuted mt-2">Hanya butuh 4 langkah mudah untuk memesan kamar di Kos Griya Putri Berkat Yakin.</p>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-4 gap-6 relative">
+            <!-- Connecting Timeline Line (Desktop) -->
+            <div class="hidden md:block absolute top-12 left-[12%] right-[12%] h-0.5 bg-gradient-to-r from-primary via-secondary to-emerald-500 opacity-30 pointer-events-none"></div>
+
             <!-- Step 1 -->
-            <div class="bg-surface p-6 rounded-3xl border border-lineborder shadow-soft relative text-center">
+            <div data-aos="fade-up" data-aos-delay="50" class="bg-surface p-6 rounded-3xl border border-lineborder shadow-soft hover:shadow-card hover:-translate-y-1 transition-all duration-300 relative text-center">
                 <div class="w-12 h-12 rounded-2xl bg-primary text-white font-black text-lg flex items-center justify-center mx-auto mb-4 shadow-md">
                     1
                 </div>
@@ -470,7 +490,7 @@
             </div>
 
             <!-- Step 2 -->
-            <div class="bg-surface p-6 rounded-3xl border border-lineborder shadow-soft relative text-center">
+            <div data-aos="fade-up" data-aos-delay="150" class="bg-surface p-6 rounded-3xl border border-lineborder shadow-soft hover:shadow-card hover:-translate-y-1 transition-all duration-300 relative text-center">
                 <div class="w-12 h-12 rounded-2xl bg-secondary text-white font-black text-lg flex items-center justify-center mx-auto mb-4 shadow-md">
                     2
                 </div>
@@ -479,7 +499,7 @@
             </div>
 
             <!-- Step 3 -->
-            <div class="bg-surface p-6 rounded-3xl border border-lineborder shadow-soft relative text-center">
+            <div data-aos="fade-up" data-aos-delay="250" class="bg-surface p-6 rounded-3xl border border-lineborder shadow-soft hover:shadow-card hover:-translate-y-1 transition-all duration-300 relative text-center">
                 <div class="w-12 h-12 rounded-2xl bg-accent text-primary font-black text-lg flex items-center justify-center mx-auto mb-4 shadow-md">
                     3
                 </div>
@@ -488,7 +508,7 @@
             </div>
 
             <!-- Step 4 -->
-            <div class="bg-surface p-6 rounded-3xl border border-lineborder shadow-soft relative text-center">
+            <div data-aos="fade-up" data-aos-delay="350" class="bg-surface p-6 rounded-3xl border border-lineborder shadow-soft hover:shadow-card hover:-translate-y-1 transition-all duration-300 relative text-center">
                 <div class="w-12 h-12 rounded-2xl bg-emerald-500 text-white font-black text-lg flex items-center justify-center mx-auto mb-4 shadow-md">
                     4
                 </div>
@@ -500,9 +520,9 @@
 </section>
 
 <!-- FAQ Accordion Section -->
-<section id="faq" class="py-20 bg-surface border-b border-lineborder">
+<section id="faq" class="scroll-mt-24 py-20 bg-surface border-b border-lineborder">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center max-w-2xl mx-auto mb-12">
+        <div data-aos="fade-up" class="text-center max-w-2xl mx-auto mb-12">
             <span class="text-xs font-black uppercase tracking-widest text-secondary bg-blue-50 px-3.5 py-1.5 rounded-full border border-blue-200">
                 Bantuan & Informasi
             </span>
@@ -510,7 +530,7 @@
             <p class="text-xs sm:text-sm text-textmuted mt-2">Hal-hal yang sering ditanyakan oleh calon penghuni mengenai tata tertib dan sistem sewa.</p>
         </div>
 
-        <div class="space-y-4">
+        <div data-aos="fade-up" data-aos-delay="100" class="space-y-4">
             <!-- FAQ Item 1 -->
             <div class="rounded-2xl border border-lineborder bg-bglight p-5 transition-all">
                 <button type="button" onclick="toggleFaq(this)" class="w-full flex items-center justify-between text-left font-bold text-sm text-textmain">
@@ -529,7 +549,7 @@
                     <i class="fa-solid fa-chevron-down text-xs text-secondary transition-transform duration-300"></i>
                 </button>
                 <div class="faq-content hidden mt-3 pt-3 border-t border-lineborder text-xs text-textmuted leading-relaxed">
-                    Ya, untuk kenyamanan verifikasi dan kemudahan memantau histori sewa, Anda dapat mendaftar dengan akun email atau login instan menggunakan akun Google dan Apple.
+                    Ya, untuk kenyamanan verifikasi identitas (termasuk unggah foto KTP) dan kemudahan memantau histori sewa, Anda dapat mendaftar terlebih dahulu melalui menu Daftar Akun Penghuni.
                 </div>
             </div>
 
@@ -665,7 +685,7 @@
                     <span class="text-[11px] text-secondary font-bold">Min. Rp 100.000</span>
                 </div>
 
-                @php $rekeningKos = $settings['no_rekening'] ?? 'BCA 1234-567-890 a/n KosKu'; @endphp
+                @php $rekeningKos = $settings['no_rekening'] ?? 'BCA 1234-567-890 a/n Kos Griya Putri Berkat Yakin'; @endphp
                 <div class="text-xs text-textmain bg-surface p-3.5 rounded-xl border border-lineborder flex items-center justify-between">
                     <div>
                         <p class="text-[10px] text-textmuted uppercase tracking-wider font-semibold">Tujuan Rekening Pengelola:</p>
@@ -710,9 +730,9 @@
     if (str_starts_with($cleanFloatingWa, '0')) $cleanFloatingWa = '62' . substr($cleanFloatingWa, 1);
 @endphp
 <div class="fixed bottom-6 right-6 z-40">
-    <a href="https://api.whatsapp.com/send?phone={{ $cleanFloatingWa }}&text=Halo%20Admin%20KosKu,%20saya%20ingin%20bertanya%20mengenai%20ketersediaan%20kamar%20kos" target="_blank" class="flex items-center gap-2.5 px-4 py-3 bg-emerald-600 hover:bg-emerald-700 text-white rounded-full shadow-2xl hover:scale-105 transition-all text-xs font-bold border-2 border-white/20" title="Hubungi Kami via WhatsApp">
+    <a href="https://api.whatsapp.com/send?phone={{ $cleanFloatingWa }}&text=Halo%20Admin%20Kos%20Griya%20Putri%20Berkat%20Yakin,%20saya%20ingin%20bertanya%20mengenai%20ketersediaan%20kamar%20kos" target="_blank" class="flex items-center gap-2.5 px-4 py-3 bg-emerald-600 hover:bg-emerald-700 text-white rounded-full shadow-2xl hover:scale-105 transition-all text-xs font-bold border-2 border-white/20" title="Hubungi Kami via WhatsApp">
         <i class="fa-brands fa-whatsapp text-xl"></i>
-        <span class="hidden sm:inline">Tanya Admin KosKu</span>
+        <span class="hidden sm:inline">Tanya Admin Kos Griya Putri Berkat Yakin</span>
     </a>
 </div>
 
